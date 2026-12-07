@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GULMATOFF</title>
+<style>
+:root{--bg:#eef3ff;--card:#fff;--ink:#1b2559;--muted:#5b6699;--accent:#ffc93c;--accent-ink:#1b2559;--good:#1fa98a;--bad:#ef5b4c;--line:#cdd7f5;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121936;--card:#1c2552;--ink:#eef1ff;--muted:#a3adde;--line:#33407a;--accent-ink:#1b2559}}
+:root[data-theme="dark"]{--bg:#121936;--card:#1c2552;--ink:#eef1ff;--muted:#a3adde;--line:#33407a;--accent-ink:#1b2559}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:18px;line-height:1.4}
+.wrap{max-width:860px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:clamp(28px,6vw,40px);margin:8px 0 4px;font-weight:700;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 18px}
+nav{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:18px}@media(min-width:620px){nav{grid-template-columns:repeat(4,1fr)}}
+nav button{font:inherit;font-weight:600;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:16px;padding:12px 6px;cursor:pointer}
+nav button[aria-current="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:18px}
+.bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;color:var(--muted);margin-bottom:12px;font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(min-width:560px){.grid{grid-template-columns:repeat(4,1fr)}}
+.tile{font:inherit;font-weight:600;min-height:72px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;padding:6px;word-break:break-word}
+.tile.up{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.tile.done{background:var(--good);color:#fff;border-color:var(--good);cursor:default}
+.word{font-size:clamp(30px,8vw,46px);font-weight:700;text-align:center;margin:10px 0 18px}
+.opts{display:grid;gap:10px}
+@media(min-width:560px){.opts{grid-template-columns:1fr 1fr}}
+.opt{font:inherit;font-weight:600;padding:14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.opt.ok{background:var(--good);color:#fff;border-color:var(--good)}
+.opt.no{background:var(--bad);color:#fff;border-color:var(--bad)}
+.letters{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:16px}
+.letters span{background:var(--accent);color:var(--accent-ink);font-weight:700;border-radius:10px;width:44px;height:48px;display:grid;place-items:center;font-size:24px}
+input{font:inherit;font-size:22px;width:100%;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);text-align:center}
+.row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.btn{font:inherit;font-weight:600;padding:12px 18px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;flex:1}
+.btn.main{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.msg{text-align:center;min-height:28px;margin-top:10px;font-weight:600}
+.msg.ok{color:var(--good)}.msg.no{color:var(--bad)}
+.end{text-align:center;padding:14px 0}.end b{font-size:44px;display:block}
+#roles{grid-template-columns:1fr 1fr;margin-bottom:14px}#roles button{font-size:20px;padding:14px 6px}.fld{margin-bottom:12px}.fld label{display:block;margin-bottom:4px;font-weight:500}select,textarea{font:inherit;width:100%;padding:10px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;min-height:40px;margin-bottom:14px}.chips span{background:var(--accent);color:var(--accent-ink);border-radius:999px;padding:6px 14px;font-weight:600;display:inline-flex;align-items:center;gap:8px}
+.q4{display:grid;grid-template-columns:1fr 1fr;gap:10px}.a4{display:flex;align-items:center;gap:10px;font:inherit;font-weight:600;font-size:20px;color:#fff;border:0;border-radius:14px;padding:18px 12px;min-height:80px;text-align:left;cursor:pointer;word-break:break-word}.a4.dim{opacity:.3}.a4.right{box-shadow:inset 0 0 0 5px #fff}.a4 .cnt{margin-left:auto;font-size:26px}
+.c0{background:#e21b3c}.c1{background:#1368ce}.c2{background:#946500}.c3{background:#26890c}.tm{font-size:34px;font-weight:700;color:var(--ink)}
+.tile:disabled{opacity:.35;cursor:default}.keys{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:12px}.keys .tile{min-height:44px;padding:2px}.flash{min-height:180px;width:100%;font-size:clamp(28px,8vw,42px);border-radius:20px;margin-bottom:12px}.lb{list-style:none;margin:8px 0 0;padding:0}.lb li{display:flex;justify-content:space-between;gap:8px;padding:8px 12px;border-radius:12px;background:var(--bg);margin-bottom:6px;font-weight:500}.lb li.me{border:2px solid var(--accent)}h3{margin:18px 0 4px}.lane{position:relative;height:42px;border-bottom:2px dashed var(--line);margin-bottom:6px}.lane.me{background:rgba(255,201,60,.18);border-radius:10px}.lane .ln{position:absolute;left:6px;top:11px;font-size:13px;color:var(--muted);font-weight:500;max-width:48px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.lane .car{position:absolute;top:3px;font-size:28px;line-height:1.1;transition:left .5s}.lane .fl{position:absolute;right:4px;top:7px;font-size:22px}
+
+/* ONLINE MULTIPLAYER MASHINA POYGASI STYLES */
+.mp-track{background:#0f172a;border:2px solid var(--line);border-radius:18px;padding:12px;position:relative;overflow:hidden;margin:14px 0;color:#f8fafc}
+.mp-finish{position:absolute;top:0;bottom:0;right:44px;width:14px;background-image:linear-gradient(45deg,#fff 25%,#000 25%),linear-gradient(-45deg,#fff 25%,#000 25%),linear-gradient(45deg,#000 75%,#fff 75%),linear-gradient(-45deg,#000 75%,#fff 75%);background-size:14px 14px;opacity:.85;z-index:1}
+.mp-lane{position:relative;height:68px;border-bottom:1px dashed rgba(255,255,255,.15);display:flex;align-items:center}
+.mp-lane:last-child{border-bottom:none}
+.mp-info{position:absolute;left:8px;top:4px;font-size:12px;color:#94a3b8;z-index:2}
+.mp-crate{position:absolute;top:50%;transform:translate(-50%,-50%);font-size:18px;z-index:2;pointer-events:none}
+.mp-car-wrap{position:absolute;left:0;top:14px;transition:left .55s cubic-bezier(.22,1,.36,1);z-index:5;display:flex;flex-direction:column;align-items:center;width:88px;transform:translateX(-8px)}
+.mp-nick{background:rgba(15,23,42,.95);border:1px solid #38bdf8;color:#fff;font-size:12px;font-weight:700;padding:2px 7px;border-radius:8px;white-space:nowrap;margin-bottom:2px}
+.mp-nick.act{background:#ffc93c;color:#1b2559;border-color:#fff}
+.mp-icon{font-size:26px;line-height:1;display:inline-block;transform:scaleX(-1)}
+.mp-stat{position:absolute;right:6px;bottom:4px;font-size:12px;color:#fbbf24;font-weight:700;z-index:3}
+.mp-inv{margin-top:12px;padding:12px;border-radius:14px;background:var(--bg);border:2px solid var(--line);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.mp-inv-btn{background:var(--accent);color:var(--accent-ink);border:0;padding:9px 13px;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer}
+.mp-choice{width:100%;background:var(--bg);border:2px solid var(--line);color:var(--ink);padding:12px;border-radius:14px;font-weight:600;cursor:pointer;text-align:left;margin-top:10px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.mp-choice:hover{border-color:var(--accent)}
+.mp-podium{display:flex;justify-content:center;align-items:flex-end;gap:12px;margin:20px 0;flex-wrap:wrap}
+.mp-place{background:var(--bg);border:2px solid var(--line);border-radius:16px;padding:16px;min-width:140px;text-align:center}
+.mp-place.p1{border-color:#f59e0b;background:rgba(255,201,60,.2);transform:scale(1.05)}
+.mp-feed{background:var(--bg);border-radius:12px;padding:10px 12px;font-size:14px;color:var(--muted);max-height:130px;overflow-y:auto;margin-top:10px}
+.mp-feed div{padding:3px 0;border-bottom:1px solid var(--line)}
+.mp-feed div:last-child{border-bottom:none}
+@media(prefers-reduced-motion:no-preference){.tile,.opt,.btn{transition:background .15s}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>GULMATOFF</h1>
+  <p class="sub">O‘qituvchi o‘yin yaratadi, o‘quvchilar kod bilan qo‘shilib ball yig‘adi.</p>
+  <nav id="roles"><button data-g="student">O‘quvchi</button><button data-g="teacher">O‘qituvchi</button></nav>
+  <p class="sub" style="margin:0 0 8px">Yakka mashq:</p>
+  <nav id="nav">
+    <button data-g="memory">Juftlikni top</button>
+    <button data-g="quiz">Test</button>
+    <button data-g="scramble">So‘z yig‘ish</button>
+    <button data-g="hangman">So‘z topish</button>
+    <button data-g="tf">To‘g‘ri yoki noto‘g‘ri</button>
+    <button data-g="listen">Tinglab top</button>
+    <button data-g="cards">Kartochkalar</button>
+    <button data-g="race">🏎️ Mashina poyga</button>
+    <button data-g="blitz">⏱️ Vaqtga qarshi</button>
+    <button data-g="dictate">✍️ Eshitib yoz</button>
+    <button data-g="gram">📝 Grammatika</button>
+  </nav>
+  <div class="panel" id="game" aria-live="polite"></div>
+</div>
+
+<script>
+var W=[
+["apple","olma"],["book","kitob"],["water","suv"],["house","uy"],["friend","do‘st"],["school","maktab"],["teacher","o‘qituvchi"],["student","o‘quvchi"],["cat","mushuk"],["dog","it"],["bread","non"],["car","mashina"],["sun","quyosh"],["moon","oy"],["tree","daraxt"],["flower","gul"],["mother","ona"],["father","ota"],["city","shahar"],["table","stol"],["window","deraza"],["door","eshik"],["red","qizil"],["green","yashil"],["big","katta"],["small","kichik"],["happy","xursand"],["fast","tez"],
+["sister","opa"],["brother","aka"],["baby","chaqaloq"],["boy","o‘g‘il bola"],["girl","qiz bola"],["man","erkak"],["woman","ayol"],["child","bola"],["grandmother","buvi"],["grandfather","bobo"],["uncle","amaki"],["aunt","xola"],["family","oila"],["people","odamlar"],
+["horse","ot"],["cow","sigir"],["sheep","qo‘y"],["bird","qush"],["fish","baliq"],["lion","sher"],["bear","ayiq"],["rabbit","quyon"],["wolf","bo‘ri"],["chicken","tovuq"],["duck","o‘rdak"],["donkey","eshak"],["camel","tuya"],["elephant","fil"],["monkey","maymun"],["snake","ilon"],["mouse","sichqon"],["goat","echki"],
+["milk","sut"],["egg","tuxum"],["meat","go‘sht"],["rice","guruch"],["salt","tuz"],["sugar","shakar"],["tea","choy"],["coffee","qahva"],["soup","sho‘rva"],["cheese","pishloq"],["potato","kartoshka"],["tomato","pomidor"],["onion","piyoz"],["carrot","sabzi"],["banana","banan"],["orange","apelsin"],["grape","uzum"],["melon","qovun"],["watermelon","tarvuz"],["lemon","limon"],["cake","tort"],["honey","asal"],["juice","sharbat"],
+["head","bosh"],["hand","qo‘l"],["foot","oyoq"],["eye","ko‘z"],["ear","quloq"],["nose","burun"],["mouth","og‘iz"],["tooth","tish"],["hair","soch"],["heart","yurak"],["face","yuz"],["finger","barmoq"],
+["blue","ko‘k"],["yellow","sariq"],["black","qora"],["white","oq"],["pink","pushti"],["brown","jigarrang"],["gray","kulrang"],
+["good","yaxshi"],["bad","yomon"],["hot","issiq"],["cold","sovuq"],["new","yangi"],["old","eski"],["long","uzun"],["short","qisqa"],["easy","oson"],["difficult","qiyin"],["beautiful","go‘zal"],["clean","toza"],["dirty","iflos"],["strong","kuchli"],["slow","sekin"],["heavy","og‘ir"],["tall","baland"],["empty","bo‘sh"],["full","to‘la"],["sad","xafa"],["young","yosh"],["rich","boy"],["poor","kambag‘al"],["quiet","tinch"],["dark","qorong‘i"],["sweet","shirin"],
+["run","yugurmoq"],["eat","yemoq"],["drink","ichmoq"],["sleep","uxlamoq"],["read","o‘qimoq"],["write","yozmoq"],["walk","yurmoq"],["speak","gapirmoq"],["play","o‘ynamoq"],["work","ishlamoq"],["open","ochmoq"],["close","yopmoq"],["love","sevmoq"],["give","bermoq"],["take","olmoq"],["see","ko‘rmoq"],["know","bilmoq"],["buy","sotib olmoq"],["sing","kuylamoq"],["swim","suzmoq"],["laugh","kulmoq"],
+["street","ko‘cha"],["road","yo‘l"],["village","qishloq"],["country","mamlakat"],["garden","bog‘"],["river","daryo"],["mountain","tog‘"],["sea","dengiz"],["lake","ko‘l"],["forest","o‘rmon"],["market","bozor"],["hospital","kasalxona"],["shop","do‘kon"],["room","xona"],["kitchen","oshxona"],["bed","krovat"],["chair","stul"],["pen","ruchka"],["pencil","qalam"],["paper","qog‘oz"],["bag","sumka"],["key","kalit"],["phone","telefon"],["computer","kompyuter"],["clock","soat"],["mirror","oyna"],["bridge","ko‘prik"],["train","poyezd"],["bus","avtobus"],["plane","samolyot"],["ship","kema"],["bicycle","velosiped"],
+["day","kun"],["night","tun"],["morning","ertalab"],["evening","kechqurun"],["week","hafta"],["year","yil"],["time","vaqt"],["rain","yomg‘ir"],["snow","qor"],["wind","shamol"],["star","yulduz"],["sky","osmon"],["fire","olov"],["stone","tosh"],["earth","yer"],["spring","bahor"],["summer","yoz"],["autumn","kuz"],["winter","qish"],
+["one","bir"],["two","ikki"],["three","uch"],["four","to‘rt"],["five","besh"],["six","olti"],["seven","yetti"],["eight","sakkiz"],["nine","to‘qqiz"],["ten","o‘n"]
+];
+var G=document.getElementById("game"),nav=document.getElementById("nav");
+function sh(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function el(h){G.innerHTML=h}
+var games={memory:memory,quiz:quiz,scramble:scramble,hangman:hangman,tf:tf,listen:listen,cards:cards,race:race,blitz:blitz,dictate:dictate,gram:gram,student:student,teacher:teacher};
+function go(){if(window.cleanup){window.cleanup();window.cleanup=null}var g=(location.hash||"#student").slice(1);if(!games[g])g="student";
+ [].forEach.call(document.querySelectorAll("nav button"),function(b){b.setAttribute("aria-current",b.dataset.g===g)});games[g]()}
+function onNav(e){var b=e.target.closest("button");if(b){if(location.hash==="#"+b.dataset.g)go();else location.hash=b.dataset.g}}
+nav.onclick=onNav;document.getElementById("roles").onclick=onNav;
+window.addEventListener("hashchange",go);
+
+function memory(){
+ var pairs=sh(W).slice(0,6),cards=[];
+ pairs.forEach(function(p,i){cards.push({t:p[0],k:i},{t:p[1],k:i})});cards=sh(cards);
+ var open=[],moves=0,found=0,lock=false;
+ el('<div class="bar"><span>Yurishlar: <b id="mv">0</b></span><span>Topildi: <b id="fd">0</b>/6</span></div><div class="grid" id="gr"></div><div class="msg" id="ms"></div><div class="row"><button class="btn" id="rs">Qaytadan</button></div>');
+ var gr=document.getElementById("gr");
+ cards.forEach(function(c,i){var b=document.createElement("button");b.className="tile";b.textContent="?";b.setAttribute("aria-label","Karta "+(i+1));
+  b.onclick=function(){if(lock||b.classList.contains("up")||b.classList.contains("done"))return;
+   b.textContent=c.t;b.classList.add("up");open.push({b:b,c:c});
+   if(open.length===2){moves++;document.getElementById("mv").textContent=moves;var a=open[0],d=open[1];
+    if(a.c.k===d.c.k){[a,d].forEach(function(x){x.b.classList.remove("up");x.b.classList.add("done")});open=[];found++;document.getElementById("fd").textContent=found;
+     if(found===6)document.getElementById("ms").innerHTML='<span class="ok">Barakalla! '+moves+' yurishda topdingiz.</span>'}
+    else{lock=true;setTimeout(function(){[a,d].forEach(function(x){x.b.classList.remove("up");x.b.textContent="?"});open=[];lock=false},900)}}};
+  gr.appendChild(b)});
+ document.getElementById("rs").onclick=memory;
+}
+
+function quiz(){
+ var qs=sh(W).slice(0,20),i=0,score=0;
+ function show(){
+  if(i>=qs.length){el('<div class="end"><b>'+score+' / '+qs.length+'</b><p>'+(score>=qs.length*.8?"Ajoyib natija!":score>=qs.length*.5?"Yaxshi, yana urinib ko‘ring.":"Mashq qilishda davom eting.")+'</p></div><div class="row"><button class="btn main" id="ag">Yana o‘ynash</button></div>');document.getElementById("ag").onclick=quiz;return}
+  var q=qs[i],o=sh([q].concat(sh(W.filter(function(w){return w!==q})).slice(0,3)));
+  el('<div class="bar"><span>Savol '+(i+1)+' / '+qs.length+'</span><span>Ball: '+score+'</span></div><div class="word">'+q[1]+'</div><div class="opts" id="op"></div>');
+  var op=document.getElementById("op"),done=false;
+  o.forEach(function(w){var b=document.createElement("button");b.className="opt";b.textContent=w[0];
+   b.onclick=function(){if(done)return;done=true;
+    if(w===q){b.classList.add("ok");score++}else{b.classList.add("no");[].forEach.call(op.children,function(x){if(x.textContent===q[0])x.classList.add("ok")})}
+    setTimeout(function(){i++;show()},1000)};op.appendChild(b)});
+ }
+ show();
+}
+
+function scramble(){
+ var qs=sh(W.filter(function(w){return w[0].length>3})).slice(0,20),i=0,score=0;
+ function show(){
+  if(i>=qs.length){el('<div class="end"><b>'+score+' / '+qs.length+'</b><p>O‘yin tugadi.</p></div><div class="row"><button class="btn main" id="ag">Yana o‘ynash</button></div>');document.getElementById("ag").onclick=scramble;return}
+  var q=qs[i],l=q[0].split(""),m=sh(l);while(m.join("")===q[0])m=sh(l);
+  el('<div class="bar"><span>So‘z '+(i+1)+' / '+qs.length+'</span><span>Ball: '+score+'</span></div><div class="word" style="font-size:26px">'+q[1]+'</div><div class="letters">'+m.map(function(c){return"<span>"+c+"</span>"}).join("")+'</div><input id="in" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Inglizcha so‘z" placeholder="Inglizcha yozing"><div class="msg" id="ms"></div><div class="row"><button class="btn" id="hn">Maslahat</button><button class="btn main" id="ck">Tekshirish</button></div>');
+  var inp=document.getElementById("in"),ms=document.getElementById("ms"),tries=0;inp.focus();
+  function check(){if(inp.value.trim().toLowerCase()===q[0]){ms.className="msg ok";ms.textContent="To‘g‘ri!";if(tries<2)score++;i++;setTimeout(show,800)}
+   else{tries++;ms.className="msg no";ms.textContent=tries>=3?"Javob: "+q[0]:"Noto‘g‘ri, yana urinib ko‘ring.";if(tries>=3){i++;setTimeout(show,1500)}}}
+  document.getElementById("ck").onclick=check;
+  inp.onkeydown=function(e){if(e.key==="Enter")check()};
+  document.getElementById("hn").onclick=function(){ms.className="msg";ms.textContent="Birinchi harf: "+q[0][0].toUpperCase()+" · "+q[0].length+" ta harf";tries=Math.max(tries,2)};
+ }
+ show();
+}
+function say(t){try{var u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function fin(s,n,again){el('<div class="end"><b>'+s+' / '+n+'</b><p>'+(s>=n*.8?"Ajoyib natija!":s>=n*.5?"Yaxshi, yana urinib ko‘ring.":"Mashq qilishda davom eting.")+'</p></div><div class="row"><button class="btn main" id="ag">Yana o‘ynash</button></div>');document.getElementById("ag").onclick=again}
+
+function hangman(){
+ var w=sh(W.filter(function(x){return x[0].length>2}))[0],t={},bad=0,abc="abcdefghijklmnopqrstuvwxyz".split("");
+ function draw(){
+  var won=w[0].split("").every(function(c){return t[c]}),lost=bad>=6;
+  el('<div class="bar"><span>Tarjimasi: <b>'+w[1]+'</b></span><span>Jon: '+(6-bad)+'</span></div><div class="word" style="letter-spacing:.12em">'+w[0].split("").map(function(c){return t[c]||lost?c:"_"}).join(" ")+'</div><div class="msg '+(won?"ok":"no")+'">'+(won?"Barakalla!":lost?"Tugadi. Javob yuqorida.":"")+'</div><div class="keys" id="ks"></div><div class="row"><button class="btn main" id="nx">Yangi so‘z</button></div>');
+  var ks=document.getElementById("ks");
+  abc.forEach(function(c){var b=document.createElement("button");b.className="tile";b.textContent=c;b.disabled=!!t[c]||won||lost;b.onclick=function(){t[c]=1;if(w[0].indexOf(c)<0)bad++;draw()};ks.appendChild(b)});
+  document.getElementById("nx").onclick=hangman;
+ }
+ draw();
+}
+
+function tf(){
+ var qs=sh(W).slice(0,20),i=0,s=0;
+ (function show(){
+  if(i>=qs.length)return fin(s,qs.length,tf);
+  var q=qs[i],ok=Math.random()<.5,sw=ok?q[1]:sh(W.filter(function(x){return x!==q}))[0][1],d=false;
+  el('<div class="bar"><span>Savol '+(i+1)+' / '+qs.length+'</span><span>Ball: '+s+'</span></div><div class="word">'+q[0]+'</div><p style="text-align:center;font-size:26px;margin:0 0 16px">= '+sw+' ?</p><div class="row"><button class="btn" id="n">Noto‘g‘ri</button><button class="btn main" id="y">To‘g‘ri</button></div><div class="msg" id="ms"></div>');
+  function ans(v){if(d)return;d=true;var m=document.getElementById("ms");if(v===ok){s++;m.className="msg ok";m.textContent="To‘g‘ri!"}else{m.className="msg no";m.textContent="Xato: "+q[0]+" = "+q[1]}setTimeout(function(){i++;show()},1000)}
+  document.getElementById("y").onclick=function(){ans(true)};
+  document.getElementById("n").onclick=function(){ans(false)};
+ })();
+}
+
+function listen(){
+ if(!window.speechSynthesis){el("<p>Bu qurilmada ovoz imkoniyati yo‘q.</p>");return}
+ var qs=sh(W).slice(0,20),i=0,s=0;
+ (function show(){
+  if(i>=qs.length)return fin(s,qs.length,listen);
+  var q=qs[i],o=sh([q].concat(sh(W.filter(function(x){return x!==q})).slice(0,3))),d=false;
+  el('<div class="bar"><span>Savol '+(i+1)+' / '+qs.length+'</span><span>Ball: '+s+'</span></div><div class="row" style="margin:0 0 14px"><button class="btn main" id="pl">🔊 Qayta tinglash</button></div><div class="opts" id="op"></div>');
+  var op=document.getElementById("op");
+  document.getElementById("pl").onclick=function(){say(q[0])};
+  say(q[0]);
+  o.forEach(function(w){var b=document.createElement("button");b.className="opt";b.textContent=w[1];
+   b.onclick=function(){if(d)return;d=true;if(w===q){b.classList.add("ok");s++}else{b.classList.add("no");[].forEach.call(op.children,function(x){if(x.textContent===q[1])x.classList.add("ok")})}setTimeout(function(){i++;show()},1000)};op.appendChild(b)});
+ })();
+}
+
+function cards(){
+ var d=sh(W),i=0,f=false;
+ (function show(){
+  el('<div class="bar"><span>Karta '+(i+1)+' / '+d.length+'</span><span>Bosib aylantiring</span></div><button class="tile flash" id="fc">'+(f?d[i][1]:d[i][0])+'</button><div class="row"><button class="btn" id="pv">Oldingi</button><button class="btn" id="sp" aria-label="Talaffuz">🔊</button><button class="btn main" id="nx">Keyingi</button></div>');
+  document.getElementById("fc").onclick=function(){f=!f;show()};
+  document.getElementById("pv").onclick=function(){i=(i+d.length-1)%d.length;f=false;show()};
+  document.getElementById("nx").onclick=function(){i=(i+1)%d.length;f=false;show()};
+  document.getElementById("sp").onclick=function(){say(d[i][0])};
+ })();
+}
+
+function mkLane(n,f,me,car){var d=document.createElement("div"),a=document.createElement("span"),c=document.createElement("span"),g=document.createElement("span");
+ d.className="lane"+(me?" me":"");a.className="ln";a.textContent=n;c.className="car";c.textContent=car;
+ c.style.left="calc(56px + (100% - 100px)*"+Math.min(1,Math.max(0,f))+")";g.className="fl";g.textContent="🏁";
+ d.appendChild(a);d.appendChild(c);d.appendChild(g);return d}
+
+function race(){
+ var N=20,qs=sh(W),i=0,me=0,over=false,fn=[],bs=[0,0,0],P=[.5,.6,.7],nm=["Ali","Vali","Sardor"],cr=["🚗","🚙","🚕"],tm;
+ window.cleanup=function(){over=true;clearInterval(tm)};
+ el('<div id="tk"></div><div id="qa" style="margin-top:14px"></div>');
+ function draw(){var t=document.getElementById("tk");if(!t)return;t.textContent="";t.appendChild(mkLane("Siz",me/N,true,"🏎️"));bs.forEach(function(b,k){t.appendChild(mkLane(nm[k],b/N,false,cr[k]))})}
+ function endR(p){over=true;clearInterval(tm);var qa=document.getElementById("qa");
+  qa.innerHTML='<div class="end"><b>'+p+'-o‘rin</b><p>'+(p===1?"Barakalla, g‘olibsiz! 🏆":p<4?"Yaxshi poyga!":"Keyingi safar tezroq bo‘ling.")+'</p></div><div class="row"><button class="btn main" id="ag">Yana poyga</button></div>';
+  document.getElementById("ag").onclick=race}
+ function ask(){if(over)return;var q=qs[i++],o=sh([q].concat(sh(W.filter(function(w){return w!==q})).slice(0,3))),qa=document.getElementById("qa"),d=false;
+  qa.innerHTML='<div class="bar"><span>Inglizchasini toping</span><span>'+me+' / '+N+'</span></div><div class="word">'+q[1]+'</div><div class="opts" id="op"></div>';
+  var op=document.getElementById("op");
+  o.forEach(function(w){var b=document.createElement("button");b.className="opt";b.textContent=w[0];
+   b.onclick=function(){if(d||over)return;d=true;
+    if(w===q){b.classList.add("ok");me++;draw();if(me>=N){endR(fn.length+1);return}setTimeout(ask,500)}
+    else{b.classList.add("no");[].forEach.call(op.children,function(x){if(x.textContent===q[0])x.classList.add("ok")});setTimeout(ask,1300)}};
+   op.appendChild(b)});
+ }
+ tm=setInterval(function(){if(over)return;bs.forEach(function(b,k){if(b<N&&Math.random()<P[k]){bs[k]++;if(bs[k]>=N)fn.push(k)}});draw();if(fn.length>=3)endR(4)},2200);
+ draw();ask();
+}
+
+function blitz(){
+ var left=60,s=0,tm,best=0,over=false;
+ try{best=+localStorage.getItem("gb")||0}catch(e){}
+ window.cleanup=function(){over=true;clearInterval(tm)};
+ el('<div class="bar"><span>Vaqt: <b id="tl">60</b></span><span>Ball: <b id="sc">0</b></span></div><div id="qa"></div>');
+ function endB(){if(over)return;over=true;clearInterval(tm);var nb=s>best;if(nb){best=s;try{localStorage.setItem("gb",String(s))}catch(e){}}
+  el('<div class="end"><b>'+s+' ball</b><p>'+(nb?"Yangi rekord! 🏆":"Rekord: "+best)+'</p></div><div class="row"><button class="btn main" id="ag">Yana o‘ynash</button></div>');document.getElementById("ag").onclick=blitz}
+ function tick(){var t=document.getElementById("tl");if(t)t.textContent=Math.max(0,left);if(left<=0)endB()}
+ tm=setInterval(function(){left--;tick()},1000);
+ function ask(){if(over)return;var q=W[Math.floor(Math.random()*W.length)],o=sh([q].concat(sh(W.filter(function(w){return w!==q})).slice(0,3))),qa=document.getElementById("qa"),d=false;
+  qa.innerHTML='<div class="word">'+q[1]+'</div><div class="opts" id="op"></div><div class="msg">Xato javob: −3 soniya</div>';
+  var op=document.getElementById("op");
+  o.forEach(function(w){var b=document.createElement("button");b.className="opt";b.textContent=w[0];
+   b.onclick=function(){if(d||over)return;d=true;
+    if(w===q){b.classList.add("ok");s++;document.getElementById("sc").textContent=s;setTimeout(ask,300)}
+    else{b.classList.add("no");[].forEach.call(op.children,function(x){if(x.textContent===q[0])x.classList.add("ok")});left-=3;tick();setTimeout(ask,700)}};
+   op.appendChild(b)});
+ }
+ ask();
+}
+
+function dictate(){
+ if(!window.speechSynthesis){el("<p>Bu qurilmada ovoz imkoniyati yo‘q.</p>");return}
+ var qs=sh(W.filter(function(w){return w[0].length>2})).slice(0,20),i=0,score=0;
+ (function show(){
+  if(i>=qs.length)return fin(score,qs.length,dictate);
+  var q=qs[i],t=0,dn=false;
+  el('<div class="bar"><span>So‘z '+(i+1)+' / '+qs.length+'</span><span>Ball: '+score+'</span></div><div class="row" style="margin:0 0 14px"><button class="btn main" id="pl">🔊 Tinglash</button></div><input id="in" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Eshitgan so‘zingiz" placeholder="Eshitganingizni yozing"><div class="msg" id="ms"></div><div class="row"><button class="btn main" id="ck">Tekshirish</button></div>');
+  var inp=document.getElementById("in"),ms=document.getElementById("ms");
+  document.getElementById("pl").onclick=function(){say(q[0])};say(q[0]);inp.focus();
+  function check(){if(dn)return;
+   if(inp.value.trim().toLowerCase()===q[0]){dn=true;ms.className="msg ok";ms.textContent="To‘g‘ri!";if(t<2)score++;i++;setTimeout(show,800)}
+   else{t++;ms.className="msg no";if(t>=3){dn=true;ms.textContent="Javob: "+q[0];i++;setTimeout(show,1500)}else ms.textContent="Noto‘g‘ri, yana urinib ko‘ring."}}
+  document.getElementById("ck").onclick=check;inp.onkeydown=function(e){if(e.key==="Enter")check()};
+ })();
+}
+
+function gram(){
+ var sets=LIB.filter(function(g){return g.g}),g=sets[Math.floor(Math.random()*sets.length)],qs=build(g),i=0,s=0;
+ (function show(){
+  if(i>=qs.length)return fin(s,qs.length,gram);
+  var q=qs[i],d=false;
+  el('<div class="bar"><span>'+esc(g.n)+'</span><span>Ball: '+s+'</span></div><div class="bar"><span>Savol '+(i+1)+' / '+qs.length+'</span></div><div class="word" style="font-size:clamp(22px,6vw,34px)">'+esc(q.t)+'</div><div class="opts" id="op"></div>');
+  var op=document.getElementById("op");
+  q.o.forEach(function(w,k){var b=document.createElement("button");b.className="opt";b.textContent=w;
+   b.onclick=function(){if(d)return;d=true;
+    if(k===q.c){b.classList.add("ok");s++}else{b.classList.add("no");op.children[q.c].classList.add("ok")}
+    setTimeout(function(){i++;show()},1000)};
+   op.appendChild(b)});
+ })();
+}
+
+/* =====================================================================
+   ONLINE KOD ORQALI ULANADIGAN MULTIPLAYER MASHINA POYGASI (HOST + CLIENT)
+   ===================================================================== */
+var MP_ICONS=["🏎️","🚗","🚓","🚕","🚙","🚐","🛻","🚒"];
+var MP_FINISH=1000,MP_STEP=120;
+var MP_AZONES=[220,480,740],MP_CZONES=[350,650,860];
+var MP_ABILITIES=[
+ {id:"puncture",name:"Tire Puncture",desc:"Oldinda yoki orqada yurgan mashinaning balonini teshish (5 soniya to‘xtaydi)"},
+ {id:"barrier",name:"Road Barrier",desc:"Yo‘lga to‘siq qo‘yish (boshqa mashinaning keyingi yurishi yarim bo‘ladi)"},
+ {id:"nitro",name:"Super Speed",desc:"Super tezlik (+150 ball darhol oldinga sakrash)"},
+ {id:"x2",name:"2x Score",desc:"Keyingi to‘g‘ri javob uchun 2 barobar ko‘p ball"},
+ {id:"x5",name:"5x Score",desc:"Keyingi to‘g‘ri javob uchun 5 barobar ko‘p ball!"}
+];
+var MP_CHESTS=[
+ {id:"toolkit",name:"Mechanic Toolkit",desc:"Ustachilik kaliti to‘plami (yorilgan balonni darhol tuzatadi +50 ball)"},
+ {id:"hacker",name:"Hacker Device",desc:"Hakkerlik uskunasi (yoningizdagi mashinaning yarim balini olib qo‘yadi!)"}
+];
+
+function renderMpTrack(players,myId,barrierActive){
+ if(!players||!players.length)return'<p class="sub" style="text-align:center">Hali o‘yinchilar yo‘q...</p>';
+ return'<div class="mp-track"><div class="mp-finish"></div>'+players.map(function(p,idx){
+  var pct=Math.min(85,(p.score/MP_FINISH)*85);
+  var isMe=myId&&p.id===myId;
+  var st="";
+  if(p.rank)st="🏆 #"+p.rank+" FINISH!";
+  else{
+   if(p.puncturedUntil&&p.puncturedUntil>Date.now())st+="🛞 Balon teshilgan! ";
+   if(p.mult>1)st+="⚡ "+p.mult+"x ";
+   if(barrierActive&&!isMe)st+="🚧 ";
+  }
+  var aM=MP_AZONES.map(function(z){return'<span class="mp-crate" style="left:'+(z/MP_FINISH)*85+'%">🎁</span>'}).join("");
+  var cM=MP_CZONES.map(function(z){return'<span class="mp-crate" style="left:'+(z/MP_FINISH)*85+'%">🧰</span>'}).join("");
+  return'<div class="mp-lane"><div class="mp-info">#'+(idx+1)+' • '+p.score+' ball</div>'+aM+cM+
+        '<div class="mp-car-wrap" style="left:'+pct+'%"><div class="mp-nick '+(isMe?'act':'')+'">'+esc(p.name)+'</div><div class="mp-icon">'+p.icon+'</div></div>'+
+        '<div class="mp-stat">'+st+'</div></div>';
+ }).join("")+'</div>';
+}
+
+function carRaceTeacherOnline(backFn){
+ var c=null,pin="",ps={},winners=[],barrierActive=false,logs=[],phase="l",dead=false,hb=null;
+ window.cleanup=function(){dead=true;clearInterval(hb);try{if(c)c.end(true)}catch(e){}};
+ el('<p class="sub">Serverga ulanmoqda...</p>');
+ conn(function(cl){
+  if(dead){cl.end(true);return}
+  c=cl;
+  pin=String(100000+Math.floor(Math.random()*900000));
+  c.subscribe(PFX+pin+"/in");
+  c.on("message",onMsg);
+  pub();
+  hb=setInterval(pub,2500);
+  drawLobby();
+ },function(r){
+  el('<div class="msg no">'+cerr(r)+'</div><div class="row"><button class="btn" id="mp-bk">Orqaga</button></div>');
+  document.getElementById("mp-bk").onclick=backFn;
+ });
+
+ function listPlayers(){
+  return Object.keys(ps).map(function(k){return ps[k]});
+ }
+ function addLog(t){
+  logs.unshift(t);if(logs.length>8)logs.pop();
+ }
+ function pub(){
+  if(!c||dead)return;
+  var payload={
+   mode:"race",
+   ph:phase,
+   ps:listPlayers(),
+   winners:winners,
+   barrier:barrierActive,
+   logs:logs
+  };
+  c.publish(PFX+pin+"/s",JSON.stringify(payload),{retain:true});
+ }
+
+ function drawLobby(){
+  var arr=listPlayers();
+  el('<div class="bar"><b>🏎️ Mashina poyga (Online)</b><button class="btn" id="mp-bk" style="flex:0;padding:6px 12px">← Orqaga</button></div>'+
+     '<p class="sub" style="margin-bottom:6px">O‘quvchilar o‘z telefonida <b>O‘quvchi</b> bo‘limiga kirib shu kod va nickname\'ini yozadi:</p>'+
+     '<div class="word" style="font-size:clamp(44px,13vw,84px);letter-spacing:.1em;margin:6px 0 14px">'+pin+'</div>'+
+     '<div class="bar"><span>Qo‘shilgan o‘quvchilar: <b>'+arr.length+'</b></span></div>'+
+     '<div class="chips" id="mp-pl">'+(arr.length?arr.map(function(p){return'<span>'+p.icon+' '+esc(p.name)+'</span>'}).join(""):'<span style="background:transparent;color:var(--muted);font-weight:400">O‘quvchilar kutilmoqda...</span>')+'</div>'+
+     '<div class="msg" id="mp-ms"></div>'+
+     '<div class="row"><button class="btn main" id="mp-go" style="font-size:20px;padding:15px">🏁 POYGANI BOSHLASH</button></div>');
+  document.getElementById("mp-bk").onclick=function(){window.cleanup();backFn()};
+  document.getElementById("mp-go").onclick=function(){
+   if(listPlayers().length<1){var m=document.getElementById("mp-ms");m.className="msg no";m.textContent="Kamida 1 ta o‘quvchi qo‘shilsin!";return}
+   phase="g";addLog("🏁 Poyga boshlandi! Barchaga omad!");pub();drawLive();
+  };
+ }
+
+ function drawLive(){
+  var arr=listPlayers();
+  el('<div class="bar"><b>🏎️ Jonli Poyga (Kod: '+pin+')</b><span>Marra: <b>1000</b> ball</span></div>'+
+     '<div id="mp-tbox">'+renderMpTrack(arr,null,barrierActive)+'</div>'+
+     '<div class="mp-feed" id="mp-fbox">'+logs.map(function(l){return'<div>'+l+'</div>'}).join("")+'</div>'+
+     '<div class="row"><button class="btn" id="mp-end">Poygani yakunlash</button></div>');
+  document.getElementById("mp-end").onclick=function(){phase="e";pub();drawPodium()};
+ }
+
+ function drawPodium(){
+  var medals=["🥇 1-O‘RIN","🥈 2-O‘RIN","🥉 3-O‘RIN"];
+  var sorted=listPlayers().sort(function(a,b){
+   if(a.rank&&b.rank)return a.rank-b.rank;
+   if(a.rank)return -1;if(b.rank)return 1;
+   return b.score-a.score;
+  });
+  var top3=sorted.slice(0,3);
+  var podHtml=top3.map(function(w,i){
+   return'<div class="mp-place '+(i===0?'p1':'')+'"><div style="font-weight:700">'+medals[i]+'</div><div style="font-size:38px;margin:6px 0">'+w.icon+'</div><b>'+esc(w.name)+'</b><div style="font-size:14px;color:var(--muted)">'+w.score+' ball</div></div>';
+  }).join("");
+  var rest=sorted.slice(3);
+  var restHtml=rest.length?'<h3>Qolgan ishtirokchilar:</h3><ul class="lb">'+rest.map(function(r,i){return'<li><span>#'+(i+4)+' '+r.icon+' '+esc(r.name)+'</span><span>'+r.score+' ball</span></li>'}).join("")+'</ul>':'';
+  el('<div class="end"><b>🏆 POYGA NATIJALARI</b></div><div class="mp-podium">'+podHtml+'</div>'+restHtml+
+     '<div class="row"><button class="btn main" id="mp-nw">Yangi poyga</button><button class="btn" id="mp-mn">Menyu</button></div>');
+  document.getElementById("mp-nw").onclick=function(){window.cleanup();carRaceTeacherOnline(backFn)};
+  document.getElementById("mp-mn").onclick=function(){window.cleanup();backFn()};
+ }
+
+ function onMsg(tp,buf){
+  var m;try{m=JSON.parse(buf.toString())}catch(e){return}
+  if(!m||typeof m.id!=="string")return;
+  if(m.t==="j"&&phase==="l"){
+   if(!ps[m.id]&&listPlayers().length<25){
+    var idx=listPlayers().length;
+    ps[m.id]={
+     id:m.id,
+     name:String(m.n||"O‘quvchi").slice(0,14),
+     icon:MP_ICONS[idx%MP_ICONS.length],
+     score:0,
+     mult:1,
+     rank:null,
+     puncturedUntil:0,
+     inv:[],
+     zones:[]
+    };
+    pub();drawLobby();
+   }
+  }else if(m.t==="ans"&&phase==="g"&&ps[m.id]){
+   var p=ps[m.id];if(p.rank)return;
+   if(p.puncturedUntil>Date.now())return;
+   var gained=MP_STEP*(p.mult||1);
+   if(barrierActive){gained=Math.round(gained/2);barrierActive=false;addLog("🚧 <b>"+esc(p.name)+"</b> to‘siqqa uchradi (+"+gained+" ball)")}
+   else addLog("✅ <b>"+esc(p.name)+"</b> +"+gained+" ball oldi!");
+   p.mult=1;
+   var old=p.score;p.score+=gained;
+   if(p.score>=MP_FINISH){
+    p.score=MP_FINISH;winners.push(p.id);p.rank=winners.length;
+    addLog("🏁 <b>"+esc(p.name)+"</b> MARRAGA #"+p.rank+"-BO‘LIB YETIB KELDI!");
+   }else{
+    var hitA=MP_AZONES.filter(function(z){return old<z&&p.score>=z&&p.zones.indexOf("A"+z)<0})[0];
+    if(hitA){
+     p.zones.push("A"+hitA);
+     var ab=MP_ABILITIES[Math.floor(Math.random()*MP_ABILITIES.length)];
+     p.inv.push(ab);
+     addLog("🎁 <b>"+esc(p.name)+"</b> Ability Box oldi: <b>"+ab.name+"</b>!");
+    }
+    var hitC=MP_CZONES.filter(function(z){return old<z&&p.score>=z&&p.zones.indexOf("C"+z)<0})[0];
+    if(hitC){
+     p.zones.push("C"+hitC);
+     var ch=MP_CHESTS[Math.floor(Math.random()*MP_CHESTS.length)];
+     p.inv.push(ch);
+     addLog("🧰 <b>"+esc(p.name)+"</b> Sandiq ochdi: <b>"+ch.name+"</b>!");
+    }
+   }
+   if(winners.length>=Math.min(3,listPlayers().length)){
+    phase="e";pub();drawPodium();return;
+   }
+   pub();
+   var tb=document.getElementById("mp-tbox"),fb=document.getElementById("mp-fbox");
+   if(tb)tb.innerHTML=renderMpTrack(listPlayers(),null,barrierActive);
+   if(fb)fb.innerHTML=logs.map(function(l){return'<div>'+l+'</div>'}).join("");
+  }else if(m.t==="use"&&phase==="g"&&ps[m.id]){
+   var p=ps[m.id],idx=m.idx;
+   if(!p.inv||!p.inv[idx])return;
+   var item=p.inv.splice(idx,1)[0];
+   var others=listPlayers().filter(function(pl){return pl.id!==p.id&&!pl.rank});
+   if(item.id==="nitro"){
+    p.score=Math.min(MP_FINISH,p.score+150);
+    addLog("🚀 <b>"+esc(p.name)+"</b> Super Speed ishlatdi (+150 ball)!");
+    if(p.score>=MP_FINISH&&!p.rank){winners.push(p.id);p.rank=winners.length;addLog("🏁 <b>"+esc(p.name)+"</b> #"+p.rank+"-o‘rin bilan finishga yetdi!")}
+   }else if(item.id==="x2"){p.mult=2;addLog("✨ <b>"+esc(p.name)+"</b> 2x Score faollashtirdi!")}
+   else if(item.id==="x5"){p.mult=5;addLog("🔥 <b>"+esc(p.name)+"</b> 5x Score faollashtirdi!")}
+   else if(item.id==="barrier"){barrierActive=true;addLog("🚧 <b>"+esc(p.name)+"</b> yo‘lga to‘siq qo‘ydi!")}
+   else if(item.id==="puncture"&&others.length){
+    others.sort(function(a,b){return Math.abs(a.score-p.score)-Math.abs(b.score-p.score)});
+    others[0].puncturedUntil=Date.now()+6000;
+    addLog("💥 <b>"+esc(p.name)+"</b> <b>"+esc(others[0].name)+"</b>ning balonini teshdi (6 soniya tanaffus)!");
+   }else if(item.id==="toolkit"){
+    p.puncturedUntil=0;p.score=Math.min(MP_FINISH,p.score+50);
+    addLog("🔧 <b>"+esc(p.name)+"</b> mashinani tuzatdi (+50 ball)!");
+   }else if(item.id==="hacker"&&others.length){
+    others.sort(function(a,b){return Math.abs(a.score-p.score)-Math.abs(b.score-p.score)});
+    var st=Math.floor(others[0].score/2);others[0].score-=st;p.score=Math.min(MP_FINISH,p.score+st);
+    addLog("💻 <b>"+esc(p.name)+"</b> <b>"+esc(others[0].name)+"</b>ning yarim balini ("+st+" ball) o‘zlashtirdi!");
+    if(p.score>=MP_FINISH&&!p.rank){winners.push(p.id);p.rank=winners.length}
+   }
+   if(winners.length>=Math.min(3,listPlayers().length)){phase="e";pub();drawPodium();return}
+   pub();
+   var tb=document.getElementById("mp-tbox"),fb=document.getElementById("mp-fbox");
+   if(tb)tb.innerHTML=renderMpTrack(listPlayers(),null,barrierActive);
+   if(fb)fb.innerHTML=logs.map(function(l){return'<div>'+l+'</div>'}).join("");
+  }
+ }
+}
+
+function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+
+var BR=["wss://broker.emqx.io:8084/mqtt","wss://broker.hivemq.com:8884/mqtt","wss://test.mosquitto.org:8081","wss://mqtt.eclipseprojects.io:443/mqtt"],PFX="gmtf1/",SH=["▲","◆","●","■"];
+function rid(n){var s="",c="abcdefghjkmnpqrstuvwxyz23456789";for(var i=0;i<n;i++)s+=c[Math.floor(Math.random()*c.length)];return s}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function cerr(r){return "Ulanib bo‘lmadi. Internet sekin yoki o‘yin serveri bloklangan. Wi‑Fi o‘rniga telefon interneti bilan (yoki aksincha) qayta urinib ko‘ring."}
+function conn(ok,fail){
+ var socks=[],subs=[],hs=[],dead=false,called=false,pid=1,cid="gm"+rid(10),te=new TextEncoder(),td=new TextDecoder();
+ function vl(n){var b=[];do{var d=n%128;n=Math.floor(n/128);if(n>0)d|=128;b.push(d)}while(n>0);return b}
+ function str(t){var u=Array.from(te.encode(t));return[u.length>>8,u.length&255].concat(u)}
+ function pk(h,body){return new Uint8Array([h].concat(vl(body.length),body))}
+ function put(o,bytes){try{if(o.up&&o.ws.readyState===1)o.ws.send(bytes)}catch(e){}}
+ function sub(o,t){pid=pid%65535+1;put(o,pk(0x82,[pid>>8,pid&255].concat(str(t),[0])))}
+ function parse(o){
+  while(o.buf.length>=2){
+   var m=1,rem=0,j=1,b;
+   do{if(j>=o.buf.length)return;b=o.buf[j++];rem+=(b&127)*m;m*=128}while(b&128);
+   if(o.buf.length<j+rem)return;
+   var h=o.buf[0],body=o.buf.slice(j,j+rem);o.buf=o.buf.slice(j+rem);
+   var ty=h>>4;
+   if(ty===2){
+    if(body[1]!==0){try{o.ws.close()}catch(e){}return}
+    o.up=true;subs.forEach(function(t){sub(o,t)});
+    clearInterval(o.ping);o.ping=setInterval(function(){put(o,new Uint8Array([0xC0,0]))},15000);
+    if(!called&&!dead){called=true;ok(api)}
+   }else if(ty===3){
+    var tl=(body[0]<<8)|body[1],qos=(h>>1)&3,tp=td.decode(new Uint8Array(body.slice(2,2+tl))),pl=td.decode(new Uint8Array(body.slice(2+tl+(qos?2:0))));
+    hs.forEach(function(f){try{f(tp,pl)}catch(e){}});
+   }
+  }
+ }
+ function start(url){
+  var o={ws:null,up:false,buf:[],ping:null,timer:null};socks.push(o);
+  (function go(){
+   if(dead)return;
+   var ws,gone=false;
+   function lost(){if(gone)return;gone=true;o.up=false;clearInterval(o.ping);if(!dead)o.timer=setTimeout(go,2500)}
+   try{ws=new WebSocket(url,"mqtt")}catch(e){lost();return}
+   o.ws=ws;o.buf=[];ws.binaryType="arraybuffer";
+   ws.onopen=function(){try{ws.send(pk(0x10,[0,4,77,81,84,84,4,2,0,30].concat(str(cid))))}catch(e){}};
+   ws.onmessage=function(e){var d=new Uint8Array(e.data);for(var i=0;i<d.length;i++)o.buf.push(d[i]);parse(o)};
+   ws.onclose=lost;ws.onerror=lost;
+  })();
+ }
+ var api={
+  publish:function(t,p,opt){var bytes=pk(0x30|(opt&&opt.retain?1:0),str(t).concat(Array.from(te.encode(p))));socks.forEach(function(o){put(o,bytes)})},
+  subscribe:function(t){subs.push(t);socks.forEach(function(o){if(o.up)sub(o,t)})},
+  on:function(ev,f){if(ev==="message")hs.push(f)},
+  end:function(){dead=true;socks.forEach(function(o){clearTimeout(o.timer);clearInterval(o.ping);try{o.ws.close()}catch(e){}})}
+ };
+ if(!window.WebSocket||!window.TextEncoder){fail("lib");return}
+ BR.forEach(start);
+ setTimeout(function(){if(!called){api.end();fail("net")}},9000);
+}
+function parseW(t){return t.split("\n").map(function(l){var p=l.split(/\s*[-–—:=\t]\s*/);return p.length>=2&&p[0].trim()&&p[1].trim()?[p[0].trim(),p.slice(1).join(" ").trim()]:null}).filter(Boolean)}
+function mkQs(P,n,mode){
+ var d=sh(P),L=d.map(function(q){return[q,Math.random()<.5?0:1]});
+ if(n>L.length)L=L.concat(sh(L).slice(0,n-L.length).map(function(x){return[x[0],1-x[1]]}));
+ return sh(L).slice(0,n).map(function(it){
+  var q=it[0],a=mode==="en"?0:mode==="uz"?1:it[1],b=1-a,
+  o=sh([q].concat(sh(P.filter(function(x){return x!==q})).slice(0,3)));
+  return {t:q[a],o:o.map(function(w){return w[b]}),c:o.indexOf(q)}});
+}
+function lbEl(items){var u=document.createElement("ul");u.className="lb";items.forEach(function(x,i){var li=document.createElement("li"),a=document.createElement("span"),b=document.createElement("span");a.textContent=(i+1)+". "+x[0];b.textContent=x[1];li.appendChild(a);li.appendChild(b);u.appendChild(li)});return u}
+function opt(k,text,cls,cnt){return '<div class="a4 c'+k+' '+(cls||"")+'"><span>'+SH[k]+'</span><span>'+esc(text)+'</span>'+(cnt===undefined?"":'<span class="cnt">'+cnt+'</span>')+'</div>'}
+
+var LIB=[
+{n:"Hayvonlar",e:"🐾",w:"cat|mushuk,dog|it,horse|ot,cow|sigir,sheep|qo‘y,bird|qush,fish|baliq,rabbit|quyon,lion|sher,elephant|fil,monkey|maymun,bear|ayiq,wolf|bo‘ri,duck|o‘rdak"},
+{n:"Oziq-ovqat",e:"🍎",w:"bread|non,rice|guruch,meat|go‘sht,milk|sut,cheese|pishloq,egg|tuxum,apple|olma,grape|uzum,melon|qovun,tomato|pomidor,potato|kartoshka,onion|piyoz,carrot|sabzi,tea|choy"},
+{n:"Oila",e:"👨‍👩‍👧",w:"mother|ona,father|ota,brother|aka yoki uka,sister|opa yoki singil,grandmother|buvi,grandfather|bobo,uncle|amaki,aunt|xola,son|o‘g‘il,daughter|qiz,husband|er,wife|xotin,baby|chaqaloq,family|oila"},
+{n:"Ranglar va sonlar",e:"🎨",w:"red|qizil,blue|ko‘k,green|yashil,yellow|sariq,black|qora,white|oq,pink|pushti,brown|jigarrang,one|bir,two|ikki,three|uch,four|to‘rt,five|besh,ten|o‘n,hundred|yuz,thousand|ming"},
+{n:"Maktab",e:"🏫",w:"book|kitob,pen|ruchka,pencil|qalam,desk|parta,board|doska,lesson|dars,homework|uy vazifasi,teacher|o‘qituvchi,student|o‘quvchi,class|sinf,exam|imtihon,bag|sumka,notebook|daftar,question|savol"},
+{n:"Kasblar",e:"👷",w:"doctor|shifokor,driver|haydovchi,cook|oshpaz,farmer|dehqon,builder|quruvchi,engineer|muhandis,nurse|hamshira,pilot|uchuvchi,singer|qo‘shiqchi,lawyer|advokat,tailor|tikuvchi,policeman|politsiyachi,artist|rassom"},
+{n:"Fe’llar",e:"🏃",w:"go|bormoq,come|kelmoq,eat|yemoq,drink|ichmoq,read|o‘qimoq,write|yozmoq,sleep|uxlamoq,run|yugurmoq,walk|yurmoq,speak|gapirmoq,listen|tinglamoq,open|ochmoq,close|yopmoq,buy|sotib olmoq,see|ko‘rmoq,know|bilmoq"},
+{n:"Kiyimlar",e:"👕",w:"shirt|ko‘ylak,trousers|shim,dress|libos,shoes|poyabzal,hat|shlyapa,coat|palto,socks|paypoq,jacket|kurtka,skirt|yubka,gloves|qo‘lqop,scarf|sharf,belt|kamar"},
+{n:"Hafta kunlari va oylar",e:"📅",w:"Monday|dushanba,Tuesday|seshanba,Wednesday|chorshanba,Thursday|payshanba,Friday|juma,Saturday|shanba,Sunday|yakshanba,January|yanvar,February|fevral,March|mart,April|aprel,June|iyun,July|iyul"},
+{n:"Uy va buyumlar",e:"🏠",w:"table|stol,chair|stul,bed|karavot,kitchen|oshxona,room|xona,floor|pol,wall|devor,roof|tom,key|kalit,lamp|chiroq,mirror|oyna,clock|soat,window|deraza,door|eshik"},
+{n:"Grammatika: to be va a/an",e:"✏️",g:[["I ___ a student.","am","is","are","be"],["She ___ a teacher.","is","am","are","be"],["They ___ my friends.","are","is","am","be"],["He ___ at home.","is","are","am","be"],["We ___ happy.","are","is","am","be"],["It is ___ apple.","an","a","the","some"],["She has ___ umbrella.","an","a","the","some"],["___ you from Uzbekistan?","Are","Is","Am","Do"],["This is ___ book.","a","an","are","is"],["My brother ___ ten years old.","is","are","am","have"]]},
+{n:"Grammatika: Present Simple",e:"✏️",g:[["He ___ football every day.","plays","play","playing","played"],["I ___ tea in the morning.","drink","drinks","drinking","drank"],["She ___ to school by bus.","goes","go","going","gone"],["Do you ___ English?","speak","speaks","speaking","spoke"],["My mother ___ not work on Sunday.","does","do","is","has"],["The book is ___ the table.","on","in","at","to"],["I get up ___ 7 o‘clock.","at","in","on","to"],["We live ___ Tashkent.","in","on","at","to"],["The sun ___ in the east.","rises","rise","rising","rose"],["___ he like pizza?","Does","Do","Is","Are"]]},
+{n:"Ob-havo va tabiat",e:"🌤️",w:"sun|quyosh,moon|oy,star|yulduz,rain|yomg‘ir,snow|qor,wind|shamol,cloud|bulut,river|daryo,mountain|tog‘,sea|dengiz,forest|o‘rmon,tree|daraxt,flower|gul,sky|osmon,hot|issiq,cold|sovuq"},
+{n:"Transport",e:"🚗",w:"car|mashina,bus|avtobus,train|poyezd,plane|samolyot,bicycle|velosiped,ship|kema,taxi|taksi,road|yo‘l,street|ko‘cha,station|bekat,ticket|chipta,airport|aeroport,bridge|ko‘prik,driver|haydovchi"},
+{n:"Sport",e:"⚽",w:"football|futbol,tennis|tennis,swimming|suzish,running|yugurish,boxing|boks,basketball|basketbol,team|jamoa,ball|to‘p,player|o‘yinchi,coach|murabbiy,match|o‘yin,winner|g‘olib,race|poyga,gym|sport zali"},
+{n:"Tana a’zolari",e:"🖐️",w:"head|bosh,eye|ko‘z,ear|quloq,nose|burun,mouth|og‘iz,hand|qo‘l,leg|oyoq,finger|barmoq,tooth|tish,hair|soch,face|yuz,neck|bo‘yin,back|orqa,stomach|oshqozon"},
+{n:"Sifatlar",e:"🔤",w:"big|katta,small|kichik,long|uzun,short|qisqa,new|yangi,old|eski,good|yaxshi,bad|yomon,beautiful|chiroyli,clean|toza,dirty|iflos,easy|oson,difficult|qiyin,cheap|arzon,expensive|qimmat,strong|kuchli,weak|zaif"},
+{n:"Shahar va joylar",e:"🏙️",w:"city|shahar,village|qishloq,shop|do‘kon,market|bozor,hospital|kasalxona,park|bog‘,bank|bank,library|kutubxona,museum|muzey,mosque|masjid,restaurant|restoran,hotel|mehmonxona,post office|pochta,cinema|kino"},
+{n:"Texnologiya",e:"💻",w:"computer|kompyuter,phone|telefon,file|fayl,screen|ekran,keyboard|klaviatura,mouse|sichqoncha,camera|kamera,video|video,message|xabar,password|parol,website|sayt,battery|batareya,charger|zaryadlovchi,music|musiqa"},
+{n:"His-tuyg‘ular",e:"😊",w:"happy|xursand,sad|xafa,angry|jahldor,tired|charchagan,hungry|och,thirsty|chanqagan,afraid|qo‘rqqan,surprised|hayron,bored|zerikkan,excited|hayajonlangan,sick|kasal,busy|band,sleepy|uyqusirayotgan,proud|faxrlangan"},
+{n:"Hobbilar",e:"🎸",w:"reading|kitob o‘qish,drawing|rasm chizish,singing|qo‘shiq aytish,dancing|raqsga tushish,cooking|ovqat pishirish,fishing|baliq ovlash,traveling|sayohat qilish,painting|bo‘yash,gardening|bog‘dorchilik,photography|fotografiya,chess|shaxmat,hiking|piyoda sayr"},
+{n:"Fasllar va vaqt",e:"⏰",w:"spring|bahor,summer|yoz,autumn|kuz,winter|qish,morning|ertalab,afternoon|tushdan keyin,evening|kech,night|tun,today|bugun,tomorrow|ertaga,yesterday|kecha,week|hafta,year|yil,minute|daqiqa"},
+{n:"Grammatika: Past Simple",e:"✏️",g:[["Yesterday I ___ to the park.","went","go","goes","going"],["She ___ a letter last night.","wrote","write","writes","writing"],["They ___ football on Sunday.","played","play","plays","playing"],["We ___ pizza for dinner yesterday.","ate","eat","eats","eaten"],["He ___ his homework two hours ago.","did","do","does","done"],["I ___ to school yesterday.","didn’t go","don’t go","didn’t went","not go"],["___ you see him yesterday?","Did","Do","Does","Are"],["She ___ very tired last week.","was","is","were","be"],["We ___ at home last night.","were","was","are","is"],["The film ___ at 8 o’clock.","started","start","starts","starting"]]},
+{n:"Grammatika: Predloglar (in, on, at)",e:"✏️",g:[["My birthday is ___ May.","in","on","at","to"],["The meeting is ___ Monday.","on","in","at","to"],["She wakes up ___ six o’clock.","at","in","on","to"],["The picture is ___ the wall.","on","in","at","to"],["He lives ___ a small village.","in","on","at","to"],["We arrived ___ the airport at noon.","at","on","to","of"],["I go to school ___ bus.","by","on","with","at"],["The ball is ___ the table and the lamp.","between","behind","among","over"],["She is good ___ English.","at","in","on","to"],["I am afraid ___ dogs.","of","from","at","to"]]},
+{n:"Grammatika: Ko‘plik shakli",e:"✏️",g:[["one child, two ___","children","childs","childes","childrens"],["one man, three ___","men","mans","mens","manes"],["one box, two ___","boxes","boxs","boxies","boxen"],["one baby, two ___","babies","babys","babyes","babyies"],["one foot, two ___","feet","foots","feets","footes"],["one tooth, five ___","teeth","tooths","teeths","toothes"],["one knife, two ___","knives","knifes","knifs","knifies"],["one woman, four ___","women","womans","womens","womanes"],["one bus, two ___","buses","buss","busies","busen"],["one mouse, two ___","mice","mouses","mices","mousen"]]},
+{n:"Grammatika: Taqqoslash darajalari",e:"✏️",g:[["An elephant is ___ than a cat.","bigger","more big","biggest","big"],["This book is ___ than that one.","more interesting","interestinger","most interesting","interesting"],["Today is ___ than yesterday.","hotter","hoter","more hot","hottest"],["She is the ___ student in our class.","best","better","good","most good"],["My brother is ___ than me.","taller","more tall","tallest","tall"],["This is the ___ day of my life.","happiest","happier","more happy","happy"],["A car is ___ than a bicycle.","faster","more fast","fastest","fast"],["English is ___ than Math for me.","easier","more easy","easiest","easy"],["Tashkent is the ___ city in Uzbekistan.","largest","larger","more large","large"],["Gold is ___ than silver.","more expensive","expensiver","most expensive","expensive"]]},
+{n:"Grammatika: there is/are, have/has",e:"✏️",g:[["There ___ a book on the table.","is","are","have","has"],["There ___ three students in the room.","are","is","has","have"],["She ___ two sisters.","has","have","is","are"],["We ___ a big garden.","have","has","are","is"],["There ___ some milk in the fridge.","is","are","have","has"],["___ there any apples?","Are","Is","Do","Has"],["My father ___ a new car.","has","have","is","are"],["They ___ no time.","have","has","are","is"],["There isn’t ___ water.","any","some","a","many"],["How many books ___ there?","are","is","have","has"]]},
+{n:"Grammatika: Savol so‘zlari",e:"✏️",g:[["___ is your name?","What","Who","Where","When"],["___ are you from?","Where","What","Who","Why"],["___ is that man? He is my uncle.","Who","What","When","How"],["___ do you get up? At seven.","What time","Who","Where","Why"],["___ are you late? Because the bus was slow.","Why","When","Who","Where"],["___ old are you?","How","What","Who","Where"],["___ is your birthday? In June.","When","Who","What","Where"],["___ is this book? It’s five dollars.","How much","How many","What","Who"],["___ is your favorite color?","What","Who","When","Where"],["___ brothers do you have?","How many","How much","What","Who"]]},
+{n:"Antonimlar (qarama-qarshi ma’no)",e:"↔️",g:[["The opposite of hot is ___.","cold","warm","red","dry"],["The opposite of big is ___.","small","tall","wide","long"],["The opposite of young is ___.","old","new","small","tall"],["The opposite of fast is ___.","slow","quick","early","short"],["The opposite of happy is ___.","sad","glad","funny","angry"],["The opposite of day is ___.","night","week","morning","light"],["The opposite of up is ___.","down","over","left","back"],["The opposite of rich is ___.","poor","cheap","weak","sad"],["The opposite of clean is ___.","dirty","clear","small","empty"],["The opposite of easy is ___.","difficult","hard-working","slow","simple"]]},
+{n:"Aralash so‘zlar",e:"🎲",p:W}
+];
+var EXTRA={
+0:"goat|echki,donkey|eshak,camel|tuya,snake|ilon,mouse|sichqon,chicken|tovuq,fox|tulki,tiger|yo‘lbars",
+1:"sugar|shakar,salt|tuz,soup|sho‘rva,honey|asal,banana|banan,lemon|limon,cake|tort,juice|sharbat",
+2:"child|bola,parents|ota-ona,cousin|amakivachcha,nephew|jiyan,grandson|nevara,twin|egizak,relative|qarindosh,neighbor|qo‘shni",
+3:"gray|kulrang,orange|to‘q sariq,six|olti,seven|yetti,eight|sakkiz,nine|to‘qqiz,twenty|yigirma,zero|nol",
+4:"answer|javob,ruler|chizg‘ich,eraser|o‘chirgich,textbook|darslik,mark|baho,break|tanaffus,schedule|dars jadvali,dictionary|lug‘at",
+5:"dentist|tish shifokori,barber|sartarosh,baker|novvoy,waiter|ofitsiant,soldier|askar,scientist|olim,journalist|jurnalist,teacher|o‘qituvchi,mechanic|mexanik",
+6:"give|bermoq,take|olmoq,play|o‘ynamoq,work|ishlamoq,love|sevmoq,swim|suzmoq,laugh|kulmoq,sing|kuylamoq",
+7:"boots|etik,shorts|shorti,sweater|sviter,pajamas|pijama,cap|qalpoq,tie|galstuk,uniform|forma,pocket|cho‘ntak",
+8:"May|may,August|avgust,September|sentabr,October|oktabr,November|noyabr,December|dekabr,weekend|dam olish kunlari",
+9:"sofa|divan,carpet|gilam,curtain|parda,bathroom|hammom,garden|bog‘,fridge|muzlatgich,stairs|zina,balcony|balkon",
+12:"fire|olov,stone|tosh,earth|yer,lake|ko‘l,desert|cho‘l,island|orol,storm|bo‘ron,fog|tuman",
+13:"truck|yuk mashinasi,motorcycle|mototsikl,subway|metro,traffic|tirbandlik,passenger|yo‘lovchi,engine|dvigatel,wheel|g‘ildirak,map|xarita",
+14:"wrestling|kurash,volleyball|voleybol,goal|gol,referee|hakam,medal|medal,champion|chempion,stadium|stadion,score|hisob",
+15:"heart|yurak,shoulder|yelka,knee|tizza,elbow|tirsak,lip|lab,tongue|til,skin|teri,bone|suyak",
+16:"tall|baland,heavy|og‘ir,empty|bo‘sh,full|to‘la,young|yosh,rich|boy,poor|kambag‘al,quiet|tinch",
+17:"school|maktab,university|universitet,supermarket|supermarket,pharmacy|dorixona,factory|zavod,square|maydan,theater|teatr,zoo|hayvonot bog‘i",
+18:"internet|internet,laptop|noutbuk,tablet|planshet,app|ilova,headphones|quloqchin,printer|printer,wifi|vay-fay,email|elektron pochta",
+19:"nervous|asabiy,calm|xotirjam,lonely|yolg‘iz,shy|uyatchan,kind|mehribon,brave|jasur,lazy|dangasa,polite|xushmuomala",
+20:"swimming|suzish,cycling|velosiped haydash,collecting|yig‘ish,knitting|to‘qish,writing|yozish,gaming|kompyuter o‘yini,shopping|xarid qilish,volunteering|ko‘ngilli ishlash",
+21:"month|oy,hour|soat,second|soniya,century|asr,noon|peshin,midnight|yarim tun,now|hozir,always|doim"
+};
+var GX={
+10:[["You ___ my best friend.","are","is","am","be"],["My parents ___ at work.","are","is","am","be"],["I eat ___ orange every day.","an","a","the","some"],["He is ___ engineer.","an","a","the","some"],["The cat ___ under the table.","is","are","am","be"],["___ she your sister?","Is","Are","Am","Do"],["It is ___ interesting book.","an","a","the","some"],["We ___ not tired.","are","is","am","be"],["My name ___ Ali.","is","are","am","be"],["She is ___ honest girl.","an","a","the","some"]],
+11:[["My sister ___ English very well.","speaks","speak","speaking","spoke"],["They ___ to school every day.","go","goes","going","went"],["He ___ not like coffee.","does","do","is","has"],["We ___ TV in the evening.","watch","watches","watching","watched"],["The shop ___ at nine o’clock.","opens","open","opening","opened"],["Birds ___ in the sky.","fly","flies","flying","flew"],["She ___ her teeth twice a day.","brushes","brush","brushing","brushed"],["___ they live here?","Do","Does","Are","Is"],["Water ___ at 100 degrees.","boils","boil","boiling","boiled"],["I ___ not know his name.","do","does","am","is"]],
+22:[["We ___ a film last Friday.","watched","watch","watches","watching"],["He ___ to London in 2019.","traveled","travel","travels","traveling"],["I ___ my keys yesterday.","lost","lose","loses","losing"],["She ___ a beautiful song.","sang","sing","sings","sung"],["They ___ not come to the party.","did","do","does","were"],["What time ___ you wake up?","did","do","does","were"],["My father ___ a new car last month.","bought","buy","buys","buying"],["It ___ a lot yesterday.","rained","rain","rains","raining"],["We ___ lunch at one o’clock.","had","have","has","having"],["He ___ the window and went out.","closed","close","closes","closing"]],
+23:[["The dog is sleeping ___ the table.","under","at","of","to"],["I was born ___ 2010.","in","on","at","to"],["The film starts ___ 8 p.m.","at","in","on","to"],["She goes to bed ___ night.","at","in","on","to"],["We have English ___ Tuesday.","on","in","at","to"],["He walked ___ the bridge.","across","in","at","on"],["I am interested ___ music.","in","on","at","of"],["The bank is ___ the post office and the shop.","between","behind","among","on"],["She is waiting ___ the bus.","for","to","at","of"],["This gift is ___ you.","for","to","at","of"]],
+24:[["one city, two ___","cities","citys","cityes","citis"],["one leaf, many ___","leaves","leafs","leafes","leavs"],["one sheep, two ___","sheep","sheeps","sheepes","sheepen"],["one fish, three ___","fish","fishes","fishs","fishies"],["one wife, two ___","wives","wifes","wifs","wivess"],["one tomato, two ___","tomatoes","tomatos","tomatoss","tomatoies"],["one day, five ___","days","daies","dayes","dayys"],["one watch, two ___","watches","watchs","watchies","watchen"],["one person, ten ___","people","persons","peoples","persones"],["one dish, two ___","dishes","dishs","dishies","dishen"]],
+25:[["My bag is ___ than yours.","heavier","more heavy","heaviest","heavy"],["This is the ___ film I have ever seen.","most boring","boringest","more boring","boring"],["Summer is ___ than winter.","hotter","more hot","hottest","hot"],["She is ___ than her sister.","younger","more young","youngest","young"],["He runs ___ than me.","faster","more fast","fastest","fast"],["Mount Everest is the ___ mountain in the world.","highest","higher","more high","high"],["This question is ___ than that one.","more difficult","difficulter","most difficult","difficult"],["Today is the ___ day of the year.","coldest","colder","more cold","cold"],["My phone is ___ than your phone.","cheaper","more cheap","cheapest","cheap"],["She sings ___ than me.","better","gooder","more good","best"]],
+26:[["There ___ two cats in the garden.","are","is","has","have"],["I ___ a good idea.","have","has","am","is"],["There ___ a park near my house.","is","are","have","has"],["Ali ___ a brother and a sister.","has","have","is","are"],["___ you have a pen?","Do","Does","Are","Is"],["___ she have a bike?","Does","Do","Is","Has"],["There are ___ chairs in the room.","some","a","an","much"],["There ___ any milk in the cup.","isn’t","aren’t","hasn’t","haven’t"],["How much water ___ there?","is","are","has","have"],["They ___ a big family.","have","has","are","is"]],
+27:[["___ is the bus station?","Where","Who","Why","How many"],["___ do you go to school? By bus.","How","When","Who","Why"],["___ is your teacher? Mr. Karimov.","Who","What","Where","When"],["___ books do you have?","How many","How much","What","Who"],["___ are you crying?","Why","Who","Where","When"],["___ is the weather today?","How","Who","When","Where"],["___ is your phone number?","What","Who","Where","How"],["___ does the lesson start?","When","Who","Why","How much"],["___ time is it?","What","Who","Where","How"],["___ is your best friend?","Who","What","Where","When"]],
+28:[["The opposite of open is ___.","closed","opened","clear","wide"],["The opposite of tall is ___.","short","big","thin","narrow"],["The opposite of full is ___.","empty","fill","big","fat"],["The opposite of love is ___.","hate","like","friend","care"],["The opposite of buy is ___.","sell","pay","take","get"],["The opposite of early is ___.","late","slow","long","last"],["The opposite of soft is ___.","hard","light","weak","wet"],["The opposite of begin is ___.","end","start","open","come"],["The opposite of win is ___.","lose","play","find","run"],["The opposite of safe is ___.","dangerous","clean","quiet","careful"]]
+};
+LIB.forEach(function(g,i){if(g.w&&EXTRA[i])g.w+=","+EXTRA[i];if(g.g&&GX[i])g.g=g.g.concat(GX[i])});
+LIB.splice(LIB.length-1,0,
+{n:"Kundalik iboralar",e:"💬",w:"hello|salom,goodbye|xayr,please|iltimos,thank you|rahmat,sorry|kechirasiz,yes|ha,no|yo‘q,welcome|xush kelibsiz,good morning|xayrli tong,good night|xayrli tun,excuse me|uzr,see you|ko‘rishguncha,help|yordam,wait|kuting,congratulations|tabriklayman,good luck|omad,of course|albatta,nice to meet you|tanishganimdan xursandman,how are you|ishlaringiz qalay,never mind|zarari yo‘q"},
+{n:"Do‘kon va pul",e:"💰",w:"money|pul,price|narx,cash|naqd pul,change|qaytim,discount|chegirma,customer|xaridor,seller|sotuvchi,basket|savat,receipt|chek,wallet|hamyon,coin|tanga,salary|maosh,bill|hisob,sale|chegirmali savdo,size|o‘lcham,pay|to‘lamoq,sell|sotmoq,cheap|arzon,expensive|qimmat,store|do‘kon"},
+{n:"Grammatika: Modal fe’llar",e:"✏️",g:[["I ___ swim very well.","can","cans","am","do"],["She ___ speak three languages.","can","cans","is","does"],["You ___ be quiet in the library.","must","must to","are","do"],["___ I open the window, please?","Can","Do","Am","Must to"],["He ___ drive a car. He is only ten.","can’t","doesn’t","isn’t","don’t"],["You ___ see a doctor. You look ill.","should","are","do","can’t to"],["We ___ wear a uniform at school.","must","musts","are","do"],["You ___ smoke here. It is forbidden.","mustn’t","don’t","aren’t","can to"],["I think you ___ study more.","should","are","do","can’t"],["___ you help me with my bag?","Could","Are","Do","Is"],["She ___ go home now.","must","has","is","does"],["They ___ play football in the park.","can","cans","are","does"],["Birds ___ fly, but fish can’t.","can","cans","are","do"],["You ___ be late for school.","shouldn’t","don’t","aren’t","can to"],["___ we go to the cinema tonight?","Shall","Are","Do","Must"],["I ___ find my keys. Have you seen them?","can’t","don’t","am not","isn’t"],["Children ___ cross the road alone.","mustn’t","don’t","aren’t","can to"],["Students ___ do their homework every day.","should","are","does","can to"],["___ I have some water, please?","May","Am","Do","Must to"],["We ___ hurry. The train leaves in five minutes.","must","are","do","can’t"]]},
+{n:"Grammatika: Kelasi zamon",e:"✏️",g:[["Tomorrow I ___ visit my grandmother.","will","did","am","do"],["She ___ be ten next year.","will","did","does","has"],["Look at the sky! It ___ rain.","is going to","will to","does","did"],["I ___ help you with your homework.","will","did","am","does"],["He ___ not come to school tomorrow.","will","did","is","does"],["___ you go to the market tomorrow?","Will","Did","Are","Do"],["We are ___ visit Samarkand next week.","going to","will to","go to","went to"],["Next Monday we ___ have a test.","will","did","are","has"],["I think it ___ be sunny tomorrow.","will","did","is","does"],["What ___ you do tomorrow?","will","did","are","does"],["She ___ buy a new phone next month.","is going to","will to","does","did"],["I’m sure they ___ win the game.","will","did","are","does"],["The shop ___ open at nine tomorrow.","will","did","does","has"],["Don’t worry. I ___ call you later.","will","did","am","do"],["Are you ___ study tonight?","going to","will to","go to","went to"],["It ___ snow tomorrow, I think.","will","did","does","has"],["We ___ be late if we don’t hurry.","will","did","are","do"],["Where ___ you go next summer?","will","did","are","does"],["I ___ not forget your birthday.","will","did","am","does"],["Soon you ___ speak English very well.","will","did","are","does"]]}
+);
+function build(g){
+ if(g.g)return sh(g.g).slice(0,20).map(function(x){var o=sh(x.slice(1));return{t:x[0],o:o,c:o.indexOf(x[1])}});
+ var P=g.p||g.w.split(",").map(function(s){return s.split("|")});
+ return mkQs(P,20,"mix");
+}
+
+function teacher(){
+ var c=null,pin="",title="",ps={},st={},qs=[],qi=-1,t0=0,TL=20,ans={},tick=null,hb=0,dead=false;
+ window.cleanup=function(){dead=true;clearInterval(tick);try{if(c)c.end(true)}catch(e){}};
+ function err(t){var m=document.getElementById("ms");if(m){m.className="msg no";m.textContent=t}}
+ function start(arr,ttl){
+  qs=arr;title=ttl;var m=document.getElementById("ms");if(m){m.className="msg";m.textContent="Ulanmoqda..."}
+  conn(function(cl){if(dead){cl.end(true);return}c=cl;lobby()},function(r){err(cerr(r))});
+ }
+ function menu(){
+  el('<p style="margin-top:0">O‘yinni tanlang, 6 xonali kod darhol beriladi.</p><div class="opts" id="gl"></div><div class="msg" id="ms"></div>');
+  var gl=document.getElementById("gl");
+  var raceBtn=document.createElement("button");
+  raceBtn.className="opt";
+  raceBtn.style.background="var(--accent)";
+  raceBtn.style.color="var(--accent-ink)";
+  raceBtn.style.borderColor="var(--accent)";
+  raceBtn.textContent="🏎️ Mashina poyga (Kod bilan)";
+  raceBtn.onclick=function(){carRaceTeacherOnline(menu)};
+  gl.appendChild(raceBtn);
+
+  LIB.forEach(function(g){var b=document.createElement("button");b.className="opt";b.textContent=g.e+" "+g.n;b.onclick=function(){start(build(g),g.n)};gl.appendChild(b)});
+  var b=document.createElement("button");b.className="opt";b.textContent="✍️ O‘z so‘zlarim";b.onclick=custom;gl.appendChild(b);
+ }
+ function custom(){
+  var sv="";try{sv=localStorage.getItem("mj_words")||""}catch(e){}
+  el('<p style="margin-top:0">Har qatorga bitta juftlik yozing: apple - olma (kamida 4 ta).</p><div class="fld"><textarea id="wl" rows="8" aria-label="So‘zlar"></textarea></div><div class="row"><button class="btn" id="bk">Orqaga</button><button class="btn main" id="mk">O‘yin yaratish</button></div><div class="msg" id="ms"></div>');
+  var wl=document.getElementById("wl");wl.value=sv;
+  document.getElementById("bk").onclick=menu;
+  document.getElementById("mk").onclick=function(){
+   try{localStorage.setItem("mj_words",wl.value)}catch(e){}
+   var cw=parseW(wl.value);if(cw.length<4){err("Kamida 4 ta juftlik yozing (apple - olma).");return}
+   start(mkQs(cw,Math.min(20,cw.length*2),"mix"),"O‘z so‘zlarim");
+  };
+ }
+ menu();
+ function list(){return Object.keys(ps).map(function(k){return[k,ps[k].n]})}
+ function pub(){if(c)c.publish(PFX+pin+"/s",JSON.stringify(st),{retain:true})}
+ function setSt(o){st=Object.assign({ph:"l",ps:list()},o);pub()}
+ function players(){
+  var pl=document.getElementById("pl"),n=document.getElementById("cnt");if(!pl)return;
+  pl.textContent="";list().forEach(function(p){var s=document.createElement("span");s.textContent=p[1];pl.appendChild(s)});
+  n.textContent=list().length+" o‘yinchi";
+ }
+ function lobby(){
+  pin=String(100000+Math.floor(Math.random()*900000));
+  c.subscribe(PFX+pin+"/in");c.on("message",onMsg);setSt({ph:"l"});
+  el('<div class="bar"><b style="color:var(--ink)">'+esc(title)+'</b></div><div class="bar"><span>Saytga kirib “O‘quvchi” bo‘limida shu kodni kiriting</span></div><div class="word" style="font-size:clamp(44px,13vw,84px);letter-spacing:.1em">'+pin+'</div><div class="bar"><span id="cnt">0 o‘yinchi</span></div><div class="chips" id="pl"></div><div class="row"><button class="btn main" id="st">Boshlash</button></div><div class="msg" id="ms"></div>');
+  document.getElementById("st").onclick=function(){if(!list().length){var m=document.getElementById("ms");m.className="msg no";m.textContent="Hali hech kim qo‘shilmadi.";return}next()};
+  tick=setInterval(loop,250);players();
+ }
+ function loop(){
+  hb++;if(hb%16===0)pub();
+  if(st.ph==="q"){var left=Math.max(0,TL-(Date.now()-t0)/1000),e=document.getElementById("tm");if(e)e.textContent=Math.ceil(left);if(left<=0)reveal()}
+ }
+ function onMsg(tp,buf){
+  var m;try{m=JSON.parse(buf.toString())}catch(e){return}
+  if(!m||typeof m.id!=="string"||!/^[a-z0-9]{1,8}$/.test(m.id))return;
+  if(m.t==="j"){
+   if(!ps[m.id]&&list().length<100){ps[m.id]={n:String(m.n||"").slice(0,14)||"?",s:0,p:0};st.ps=list();pub();players()}
+  }else if(m.t==="a"&&st.ph==="q"&&m.i===qi&&ps[m.id]&&!ans[m.id]&&m.a>=0&&m.a<4){
+   ans[m.id]={a:m.a,ms:Date.now()-t0};
+   var n=Object.keys(ans).length,e=document.getElementById("ac");if(e)e.textContent=n+" / "+list().length+" javob berdi";
+   if(n>=list().length)reveal();
+  }
+ }
+ function next(){
+  qi++;if(qi>=qs.length){finish();return}
+  ans={};t0=Date.now();var q=qs[qi];
+  setSt({ph:"q",i:qi,n:qs.length,t:q.t,o:q.o,tl:TL});
+  el('<div class="bar"><span>Savol '+(qi+1)+' / '+qs.length+'</span><span class="tm" id="tm">'+TL+'</span></div><div class="word" style="font-size:clamp(30px,8vw,52px)">'+esc(q.t)+'</div><div class="q4">'+q.o.map(function(o,k){return opt(k,o)}).join("")+'</div><div class="bar" style="margin-top:14px"><span id="ac">0 / '+list().length+' javob berdi</span></div><div class="row"><button class="btn" id="sk">Javoblarni ko‘rsatish</button></div>');
+  document.getElementById("sk").onclick=reveal;
+ }
+ function ranked(){var ks=Object.keys(ps).sort(function(x,y){return ps[y].s-ps[x].s});return{ks:ks,b:ks.map(function(k,i){return[k,ps[k].p,ps[k].s,i+1]})}}
+ function reveal(){
+  if(st.ph!=="q")return;
+  var q=qs[qi],cnt=[0,0,0,0];
+  Object.keys(ps).forEach(function(k){var a=ans[k],p=0;if(a){cnt[a.a]++;if(a.a===q.c)p=Math.max(500,Math.round(1000*(1-a.ms/(TL*1000)/2)))}ps[k].s+=p;ps[k].p=p});
+  var r=ranked();
+  setSt({ph:"r",i:qi,n:qs.length,c:q.c,b:r.b});
+  el('<div class="bar"><span>Savol '+(qi+1)+' / '+qs.length+'</span><span>To‘g‘ri javob belgilangan</span></div><div class="word" style="font-size:clamp(26px,7vw,44px)">'+esc(q.t)+'</div><div class="q4">'+q.o.map(function(o,k){return opt(k,o,k===q.c?"right":"dim",cnt[k])}).join("")+'</div><div class="bar" style="margin-top:14px"><b style="color:var(--ink)">Reyting</b></div><div id="bd"></div><div class="row"><button class="btn main" id="nx">'+(qi+1<qs.length?"Keyingi savol":"Natijalar")+'</button></div>');
+  document.getElementById("bd").appendChild(lbEl(r.ks.slice(0,5).map(function(k){return[ps[k].n,ps[k].s]})));
+  document.getElementById("nx").onclick=next;
+ }
+ function finish(){
+  Object.keys(ps).forEach(function(k){ps[k].p=0});
+  var r=ranked();setSt({ph:"e",i:qs.length,b:r.b});
+  el('<div class="end"><b>O‘yin tugadi!</b></div><div id="bd"></div><div class="row"><button class="btn main" id="nw">Yangi o‘yin</button></div>');
+  document.getElementById("bd").appendChild(lbEl(r.ks.map(function(k){return[ps[k].n,ps[k].s]})));
+  document.getElementById("nw").onclick=function(){window.cleanup();teacher()};
+ }
+}
+
+function student(){
+ var c=null,pin="",id=rid(6),nm="",acc=false,key="",my=null,qi=-1,jt=null,tk=null,dead=false;
+ var raceActive=false,raceQuestionLocked=false;
+ window.cleanup=function(){dead=true;clearInterval(jt);clearInterval(tk);try{if(c)c.end(true)}catch(e){}};
+ el('<p style="margin-top:0">O‘qituvchi aytgan 6 xonali kodni kiriting.</p><input id="cd" inputmode="numeric" maxlength="6" placeholder="Kod" aria-label="O‘yin kodi"><div style="height:10px"></div><input id="nm" maxlength="14" placeholder="Nickname (ismingiz)" aria-label="Ismingiz"><div class="row"><button class="btn main" id="jn">Qo‘shilish</button></div><div class="msg" id="ms"></div>');
+ var ms=document.getElementById("ms");
+ function wait(t){el('<p style="text-align:center;font-weight:600;font-size:22px">'+esc(t)+'</p>')}
+ function sendJoin(){if(c)c.publish(PFX+pin+"/in",JSON.stringify({t:"j",id:id,n:nm}))}
+ document.getElementById("jn").onclick=function(){
+  pin=document.getElementById("cd").value.trim();nm=document.getElementById("nm").value.trim();
+  if(!/^\d{6}$/.test(pin)||!nm){ms.className="msg no";ms.textContent="6 xonali kod va nickname kiriting.";return}
+  ms.className="msg";ms.textContent="Ulanmoqda...";
+  conn(function(cl){if(dead){cl.end(true);return}c=cl;c.subscribe(PFX+pin+"/s");c.on("message",onState);sendJoin();jt=setInterval(function(){if(!acc)sendJoin()},2000);wait("Qo‘shilmoqda...")},function(r){ms.className="msg no";ms.textContent=cerr(r)});
+ };
+ function onState(tp,buf){
+  var s;try{s=JSON.parse(buf.toString())}catch(e){return}
+  if(!s||!s.ps)return;
+
+  /* AGAR O'YIN ONLINE MASHINA POYGASI BO'LSA */
+  if(s.mode==="race"){
+   var me=s.ps.filter(function(p){return p.id===id})[0];
+   if(!me)return;
+   acc=true;
+   if(s.ph==="l"){
+    wait("Siz poygaga qo‘shildingiz, "+me.icon+" "+nm+"! O‘qituvchi start berishini kuting. ("+s.ps.length+" mashina)");
+    return;
+   }
+   if(s.ph==="e"){
+    raceActive=false;
+    var medals=["🥇 1-O‘RIN!","🥈 2-O‘RIN!","🥉 3-O‘RIN!"];
+    var rnk=me.rank?medals[me.rank-1]||("#"+me.rank+"-o‘rin"):"Finishga oz qoldi!";
+    el('<div class="end"><b>🏁 POYGA TUGADI</b><p style="font-size:24px;font-weight:700">'+me.icon+' '+esc(me.name)+'</p><p style="font-size:22px;color:var(--good)">'+rnk+'</p><p>Jami ball: '+me.score+'</p></div>');
+    return;
+   }
+   if(s.ph==="g"){
+    if(!raceActive){
+     raceActive=true;
+     renderStudentRaceShell(s,me);
+     nextStudentRaceQ();
+    }else{
+     updateStudentRaceView(s,me);
+    }
+    return;
+   }
+  }
+
+  /* STANDART TEST O'YINLARI */
+  acc=s.ps.some(function(p){return p[0]===id});
+  if(!acc)return;
+  var k=s.ph+"|"+(s.i===undefined?"":s.i)+(s.ph==="l"?"|"+s.ps.length:"");
+  if(k===key)return;key=k;
+  if(s.ph==="l")wait("Siz qo‘shildingiz, "+nm+"! O‘qituvchi o‘yinni boshlashini kuting. ("+s.ps.length+" o‘yinchi)");
+  else if(s.ph==="q")ask(s);else if(s.ph==="r")res(s);else if(s.ph==="e")fin2(s);
+ }
+
+ function renderStudentRaceShell(s,me){
+  el('<div class="bar"><b style="color:var(--ink)">'+me.icon+' '+esc(me.name)+'</b><span id="sr-sc">Ball: <b>'+me.score+'</b> / 1000</span></div>'+
+     '<div id="sr-tk">'+renderMpTrack(s.ps,id,s.barrier)+'</div>'+
+     '<div id="sr-qbox"></div>'+
+     '<div class="mp-inv"><span style="font-size:14px;color:var(--muted);font-weight:600">🎒 Qobiliyatlarim:</span><div id="sr-inv" style="display:flex;gap:8px;flex-wrap:wrap"></div></div>'+
+     '<div class="msg" id="sr-msg"></div>');
+  renderStudentInv(me);
+ }
+
+ function updateStudentRaceView(s,me){
+  var sc=document.getElementById("sr-sc"),tkEl=document.getElementById("sr-tk");
+  if(sc)sc.innerHTML='Ball: <b>'+me.score+'</b> / 1000'+(me.mult>1?' <span style="color:var(--good)">('+me.mult+'x!)</span>':'');
+  if(tkEl)tkEl.innerHTML=renderMpTrack(s.ps,id,s.barrier);
+  renderStudentInv(me);
+  if(me.rank){
+   var qb=document.getElementById("sr-qbox");
+   if(qb)qb.innerHTML='<div class="end"><b style="color:var(--good)">🏁 #'+me.rank+' FINISH!</b><p>Tabriklaymiz! Boshqalar tugatishini kuting...</p></div>';
+  }
+ }
+
+ function renderStudentInv(me){
+  var box=document.getElementById("sr-inv");if(!box)return;
+  if(!me.inv||!me.inv.length){box.innerHTML='<span style="font-size:14px;color:var(--muted)">Bo‘sh (🎁 va 🧰 zonalarga yeting)</span>';return}
+  box.innerHTML="";
+  me.inv.forEach(function(item,idx){
+   var b=document.createElement("button");b.className="mp-inv-btn";b.textContent="⚡ "+item.name;
+   b.onclick=function(){
+    c.publish(PFX+pin+"/in",JSON.stringify({t:"use",id:id,idx:idx}));
+    var ms=document.getElementById("sr-msg");if(ms){ms.className="msg ok";ms.textContent=item.name+" ishlatildi!"}
+   };
+   box.appendChild(b);
+  });
+ }
+
+ function nextStudentRaceQ(){
+  var qb=document.getElementById("sr-qbox");if(!qb)return;
+  raceQuestionLocked=false;
+  var q=W[Math.floor(Math.random()*W.length)];
+  var opts=sh([q].concat(sh(W.filter(function(w){return w!==q})).slice(0,3)));
+  qb.innerHTML='<div class="word" style="margin:8px 0 12px">'+esc(q[0])+'</div><div class="opts" id="sr-op"></div>';
+  var op=document.getElementById("sr-op");
+  opts.forEach(function(o){
+   var b=document.createElement("button");b.className="opt";b.textContent=o[1];
+   b.onclick=function(){
+    if(raceQuestionLocked)return;
+    raceQuestionLocked=true;
+    var ms=document.getElementById("sr-msg");
+    if(o===q){
+     b.classList.add("ok");
+     c.publish(PFX+pin+"/in",JSON.stringify({t:"ans",id:id}));
+     if(ms){ms.className="msg ok";ms.textContent="To‘g‘ri! Mashina oldinga yurdi 🏎️💨"}
+     setTimeout(nextStudentRaceQ,550);
+    }else{
+     b.classList.add("no");
+     [].forEach.call(op.children,function(x){if(x.textContent===q[1])x.classList.add("ok")});
+     if(ms){ms.className="msg no";ms.textContent="Xato! 1 soniya kutib qayta urining..."}
+     setTimeout(nextStudentRaceQ,1100);
+    }
+   };
+   op.appendChild(b);
+  });
+ }
+
+ function mine(s){return s.b.filter(function(x){return x[0]===id})[0]||[id,0,0,0]}
+ function ask(s){
+  clearInterval(tk);my=null;qi=s.i;var t0=Date.now();
+  el('<div class="bar"><span>Savol '+(s.i+1)+' / '+s.n+'</span><span class="tm" id="tm">'+s.tl+'</span></div><div class="word" style="font-size:clamp(26px,7vw,40px)">'+esc(s.t)+'</div><div class="q4" id="q4">'+s.o.map(function(o,k){return '<button class="a4 c'+k+'" data-k="'+k+'"><span>'+SH[k]+'</span><span>'+esc(o)+'</span></button>'}).join("")+'</div><div class="msg" id="ms2"></div>');
+  tk=setInterval(function(){var l=Math.max(0,Math.ceil(s.tl-(Date.now()-t0)/1000)),e=document.getElementById("tm");if(e)e.textContent=l;if(l<=0)clearInterval(tk)},250);
+  var bs=document.querySelectorAll("#q4 button");
+  [].forEach.call(bs,function(b){b.onclick=function(){
+   if(my!==null)return;my=+b.dataset.k;
+   c.publish(PFX+pin+"/in",JSON.stringify({t:"a",id:id,i:s.i,a:my}));
+   [].forEach.call(bs,function(x){if(x!==b)x.classList.add("dim")});
+   document.getElementById("ms2").textContent="Javob yuborildi. Boshqalarni kuting..."}});
+ }
+ function res(s){
+  clearInterval(tk);var m=mine(s),ok=my!==null&&my===s.c&&qi===s.i;
+  el('<div class="end"><b style="color:var(--'+(ok?"good":"bad")+')">'+(ok?"To‘g‘ri!":my===null?"Vaqt tugadi":"Noto‘g‘ri")+'</b><p>'+(ok?"+"+m[1]+" ball":"&nbsp;")+'</p><p>Jami: '+m[2]+' ball · O‘rin: '+m[3]+' / '+s.b.length+'</p></div>');
+ }
+ function fin2(s){
+  clearInterval(tk);var m=mine(s);
+  el('<div class="end"><b>O‘yin tugadi!</b><p>O‘rningiz: '+m[3]+' / '+s.b.length+'</p><p>Jami: '+m[2]+' ball</p></div>');
+ }
+}
+
+go();
+</script>
+</body>
+</html>
